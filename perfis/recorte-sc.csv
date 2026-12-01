@@ -1,10 +1,20 @@
 ﻿fonte;execucao;rodada;endpoint;recorte;campo_uf;nota;respostas_com_registros;respostas_sem_registros;respostas_nao_json;arquivos_lidos;linhas_malformadas;registros;registros_com_uf;registros_sem_uf;pct_sem_uf;registros_sc;pct_sc_sobre_com_uf;registros_outra_uf;outras_ufs;registros_filtro_origem;pct_sc_no_filtro_origem
 cndt;20261122-222327;1;pagina-apresentacao;nao-se-aplica;;;0;0;1;0;0;0;;;;;;;;0;
 cndt;20261122-222327;1;pagina-emissao;nao-se-aplica;;;0;0;1;0;0;0;;;;;;;;0;
+cndt;20261124-220706;2;pagina-apresentacao;nao-se-aplica;;;0;0;1;0;0;0;;;;;;;;0;
+cndt;20261124-220706;2;pagina-emissao;nao-se-aplica;;;0;0;1;0;0;0;;;;;;;;0;
 cnpj;20261122-222329;1;listagem-cnpj;nao-se-aplica;;;0;0;2;0;0;0;;;;;;;;0;
 cnpj;20261122-222329;1;listagem-ecf;nao-se-aplica;;;0;0;1;0;0;0;;;;;;;;0;
 cnpj;20261122-222329;1;listagem-raiz;nao-se-aplica;;;0;0;1;0;0;0;;;;;;;;0;
 cnpj;20261122-222329;1;pagina-conjunto;nao-se-aplica;;;0;0;1;0;0;0;;;;;;;;0;
+cnpj;20261124-220258;2;dominio-cnaes;nao-se-aplica;;;0;0;0;1;0;1359;;;;;;;;0;
+cnpj;20261124-220258;2;ecf-lucro-arbitrado;sem-uf;;"o arquivo não traz UF; cnpj tem 14 dígitos, sem junção configurada";0;0;0;1;0;8284;;;;;;;;0;
+cnpj;20261124-220258;2;empresas;juncao;;"SC = ao menos um estabelecimento de SC em Estabelecimentos1; sem UF = CNPJ básico ausente de Estabelecimentos1 (a divisão em partes não garante que Empresas1 e Estabelecimentos1 tragam as mesmas empresas)";0;0;0;1;0;4494860;480155;4014705;89,3;23323;4,9;456832;;0;
+cnpj;20261124-220258;2;estabelecimentos;campo;uf;"UF do estabelecimento (cnpj-metadados.pdf, p. 2); amostra Estabelecimentos1, ~1/10 da base do dump 2026-10";0;0;0;1;0;4753435;4753435;0;0,0;213004;4,5;4540431;AC AL AM AP BA CE DF ES EX GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SE SP TO;0;
+cnpj;20261124-220258;2;listagem-cnpj;nao-se-aplica;;;0;0;2;0;0;0;;;;;;;;0;
+cnpj;20261124-220258;2;listagem-ecf;nao-se-aplica;;;0;0;1;0;0;0;;;;;;;;0;
+cnpj;20261124-220258;2;listagem-raiz;nao-se-aplica;;;0;0;1;0;0;0;;;;;;;;0;
+cnpj;20261124-220258;2;pagina-conjunto;nao-se-aplica;;;0;0;1;0;0;0;;;;;;;;0;
 pncp;20261122-223518;1;atas;sem-uf;;o retorno não traz UF;3;0;0;0;0;1500;;;;;;;;0;
 pncp;20261122-223518;1;atas-atualizacao;sem-uf;;o retorno não traz UF;2;0;0;0;0;1000;;;;;;;;0;
 pncp;20261122-223518;1;compra-atas;campo;unidadeOrgao.ufSigla;UF da unidade do órgão contratante;7;0;0;0;0;59;59;0;0,0;59;100,0;0;;0;
@@ -27,6 +37,27 @@ pncp;20261122-223518;1;dominio-tipos-contratos;nao-se-aplica;;;1;0;0;0;0;12;;;;;
 pncp;20261122-223518;1;instrumentos-cobranca;campo;recuperarContratoDTO.unidadeOrgao.ufSigla;UF da unidade do órgão do contrato;3;0;0;0;0;300;300;0;0,0;6;2,0;294;AC AL AM BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RS SE SP TO;0;
 pncp;20261122-223518;1;orgao;herdado;;"órgãos de contratos de SC; o retorno não traz UF";10;0;0;0;0;10;10;;;10;100,0;;;0;
 pncp;20261122-223518;1;orgao-unidades;campo;municipio.uf.siglaUF;UF do município da unidade;10;0;0;0;0;167;167;0;0,0;167;100,0;0;;0;
+pncp;20261124-221959;2;atas;sem-uf;;o retorno não traz UF;3;0;0;0;0;1500;;;;;;;;0;
+pncp;20261124-221959;2;atas-atualizacao;sem-uf;;o retorno não traz UF;2;0;0;0;0;1000;;;;;;;;0;
+pncp;20261124-221959;2;compra-atas;campo;unidadeOrgao.ufSigla;UF da unidade do órgão contratante;7;0;0;0;0;59;59;0;0,0;59;100,0;0;;0;
+pncp;20261124-221959;2;compra-contratos;campo;unidadeOrgao.ufSigla;UF da unidade do órgão contratante;20;0;0;0;0;24;24;0;0,0;24;100,0;0;;0;
+pncp;20261124-221959;2;compra-item-resultados;campo;localidadeFornecedor.uf;UF do fornecedor, não do órgão;90;0;0;0;0;117;27;90;76,9;19;70,4;8;MG PR SP;0;
+pncp;20261124-221959;2;compra-itens;herdado;;itens de contratações de SC;85;0;0;0;0;898;898;;;898;100,0;;;0;
+pncp;20261124-221959;2;contratacao-chave;campo;unidadeOrgao.ufSigla;UF da unidade do órgão contratante;85;0;0;0;0;85;85;0;0,0;85;100,0;0;;0;
+pncp;20261124-221959;2;contratacoes-atualizacao;campo;unidadeOrgao.ufSigla;UF da unidade do órgão contratante;6;0;0;0;0;300;300;0;0,0;300;100,0;0;;300;100,0
+pncp;20261124-221959;2;contratacoes-proposta;campo;unidadeOrgao.ufSigla;UF da unidade do órgão contratante;5;0;0;0;0;250;250;0;0,0;250;100,0;0;;250;100,0
+pncp;20261124-221959;2;contratacoes-publicacao;campo;unidadeOrgao.ufSigla;UF da unidade do órgão contratante;50;0;0;0;0;2273;2273;0;0,0;2273;100,0;0;;2273;100,0
+pncp;20261124-221959;2;contrato-chave;campo;unidadeOrgao.ufSigla;UF da unidade do órgão contratante;20;0;0;0;0;20;20;0;0,0;20;100,0;0;;0;
+pncp;20261124-221959;2;contratos;campo;unidadeOrgao.ufSigla;UF da unidade do órgão contratante;5;0;0;0;0;2500;2500;0;0,0;689;27,6;1811;AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SE SP TO;0;
+pncp;20261124-221959;2;contratos-atualizacao;campo;unidadeOrgao.ufSigla;UF da unidade do órgão contratante;2;0;0;0;0;1000;1000;0;0,0;167;16,7;833;AC AL AM BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SE SP TO;0;
+pncp;20261124-221959;2;dominio-modalidades;nao-se-aplica;;;1;0;0;0;0;20;;;;;;;;0;
+pncp;20261124-221959;2;dominio-modos-disputas;nao-se-aplica;;;1;0;0;0;0;6;;;;;;;;0;
+pncp;20261124-221959;2;dominio-naturezas-juridicas;nao-se-aplica;;;1;0;0;0;0;96;;;;;;;;0;
+pncp;20261124-221959;2;dominio-portes-empresa;nao-se-aplica;;;1;0;0;0;0;6;;;;;;;;0;
+pncp;20261124-221959;2;dominio-situacoes-resultado;nao-se-aplica;;;1;0;0;0;0;4;;;;;;;;0;
+pncp;20261124-221959;2;dominio-tipos-contratos;nao-se-aplica;;;1;0;0;0;0;12;;;;;;;;0;
+pncp;20261124-221959;2;orgao;herdado;;"órgãos de contratos de SC; o retorno não traz UF";10;0;0;0;0;10;10;;;10;100,0;;;0;
+pncp;20261124-221959;2;orgao-unidades;campo;municipio.uf.siglaUF;UF do município da unidade;10;0;0;0;0;167;167;0;0,0;167;100,0;0;;0;
 portal-transparencia;20261122-222619;1;ceis;campo;orgaoSancionador.siglaUf;UF do órgão sancionador, não da empresa sancionada;23;1;0;0;0;342;330;12;3,5;15;4,5;315;AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SE SP TO;0;
 portal-transparencia;20261122-222619;1;ceis-cnpj;campo;orgaoSancionador.siglaUf;UF do órgão sancionador, não da empresa sancionada;11;16;0;0;0;26;26;0;0,0;15;57,7;11;DF MG PA PR RJ RN RS SP;0;
 portal-transparencia;20261122-222619;1;ceis-id;campo;orgaoSancionador.siglaUf;UF do órgão sancionador, não da empresa sancionada;10;0;0;0;0;10;10;0;0,0;10;100,0;0;;0;
@@ -36,6 +67,15 @@ portal-transparencia;20261122-222619;1;cepim-id;herdado;;detalhe de registros ob
 portal-transparencia;20261122-222619;1;cnep;campo;orgaoSancionador.siglaUf;UF do órgão sancionador, não da empresa sancionada;20;1;0;0;0;300;170;130;43,3;11;6,5;159;CE DF ES GO MG MS PA PE PI PR RJ RN RS SP;0;
 portal-transparencia;20261122-222619;1;cnep-cnpj;campo;orgaoSancionador.siglaUf;UF do órgão sancionador, não da empresa sancionada;9;18;0;0;0;14;14;0;0,0;14;100,0;0;;0;
 portal-transparencia;20261122-222619;1;cnep-id;campo;orgaoSancionador.siglaUf;UF do órgão sancionador, não da empresa sancionada;10;0;0;0;0;10;10;0;0,0;10;100,0;0;;0;
+portal-transparencia;20261124-221033;2;ceis;campo;orgaoSancionador.siglaUf;UF do órgão sancionador, não da empresa sancionada;23;1;0;0;0;343;328;15;4,4;20;6,1;308;AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SE SP TO;0;
+portal-transparencia;20261124-221033;2;ceis-cnpj;campo;orgaoSancionador.siglaUf;UF do órgão sancionador, não da empresa sancionada;16;13;0;0;0;43;43;0;0,0;21;48,8;22;DF ES MG PE PR RJ RO RS SP;0;
+portal-transparencia;20261124-221033;2;ceis-id;campo;orgaoSancionador.siglaUf;UF do órgão sancionador, não da empresa sancionada;10;0;0;0;0;10;10;0;0,0;10;100,0;0;;0;
+portal-transparencia;20261124-221033;2;cepim;sem-uf;;"filtro ufSancionado na origem; o retorno não traz UF";8;1;0;0;0;116;;;;;;;;71;
+portal-transparencia;20261124-221033;2;cepim-cnpj;sem-uf;;o retorno não traz UF;10;19;0;0;0;10;;;;;;;;0;
+portal-transparencia;20261124-221033;2;cepim-id;herdado;;detalhe de registros obtidos com ufSancionado=SC;10;0;0;0;0;10;10;;;10;100,0;;;0;
+portal-transparencia;20261124-221033;2;cnep;campo;orgaoSancionador.siglaUf;UF do órgão sancionador, não da empresa sancionada;20;1;0;0;0;300;160;140;46,7;19;11,9;141;DF ES GO MG MT PB PE PR RJ RO SP;0;
+portal-transparencia;20261124-221033;2;cnep-cnpj;campo;orgaoSancionador.siglaUf;UF do órgão sancionador, não da empresa sancionada;10;19;0;0;0;17;17;0;0,0;17;100,0;0;;0;
+portal-transparencia;20261124-221033;2;cnep-id;campo;orgaoSancionador.siglaUf;UF do órgão sancionador, não da empresa sancionada;10;0;0;0;0;10;10;0;0,0;10;100,0;0;;0;
 sicaf;20261122-222919;1;arp-itens-fornecedor;sem-uf;;;1;19;0;0;0;2;;;;;;;;0;
 sicaf;20261122-222919;1;contratos;sem-uf;;;2;3;0;0;0;58;;;;;;;;0;
 sicaf;20261122-222919;1;contratos-fim-vigencia;sem-uf;;;1;4;0;0;0;89;;;;;;;;0;
@@ -46,6 +86,16 @@ sicaf;20261122-222919;1;fornecedores-cnpj;campo;ufSigla;UF do fornecedor;30;0;0;
 sicaf;20261122-222919;1;fornecedores-filtro;campo;ufSigla;UF do fornecedor;14;0;0;0;0;7000;7000;0;0,0;330;4,7;6670;AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SE SP TO;0;
 sicaf;20261122-222919;1;resultados-fornecedor;campo;ufFornecedor;UF do fornecedor;4;16;0;0;0;12;0;12;100,0;0;;0;;0;
 sicaf;20261122-222919;1;uasg;campo;siglaUf;UF da UASG;2;0;0;0;0;779;779;0;0,0;779;100,0;0;;779;100,0
+sicaf;20261124-221243;2;arp-itens-fornecedor;sem-uf;;;0;20;0;0;0;0;;;;;;;;0;
+sicaf;20261124-221243;2;contratos;sem-uf;;;3;2;0;0;0;90;;;;;;;;0;
+sicaf;20261124-221243;2;contratos-fim-vigencia;sem-uf;;;2;3;0;0;0;108;;;;;;;;0;
+sicaf;20261124-221243;2;contratos-fornecedor;sem-uf;;;10;0;0;0;0;10;;;;;;;;0;
+sicaf;20261124-221243;2;contratos-itens;sem-uf;;;3;2;0;0;0;135;;;;;;;;0;
+sicaf;20261124-221243;2;fornecedores;campo;ufSigla;UF do fornecedor;45;0;0;0;0;22500;22492;8;0,0;963;4,3;21529;AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SE SP TO;0;
+sicaf;20261124-221243;2;fornecedores-cnpj;campo;ufSigla;UF do fornecedor;29;3;0;0;0;29;29;0;0,0;23;79,3;6;MG PR SP;0;
+sicaf;20261124-221243;2;fornecedores-filtro;campo;ufSigla;UF do fornecedor;10;0;0;0;0;5000;5000;0;0,0;237;4,7;4763;AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SE SP TO;0;
+sicaf;20261124-221243;2;resultados-fornecedor;campo;ufFornecedor;UF do fornecedor;0;20;0;0;0;0;0;0;;0;;0;;0;
+sicaf;20261124-221243;2;uasg;campo;siglaUf;UF da UASG;2;0;0;0;0;779;779;0;0,0;779;100,0;0;;779;100,0
 transparencia-sc;20261123-215022;1;api-despesa;fonte;;despesa do Executivo estadual de SC, por grupo de natureza da despesa;5;0;0;0;0;21;21;;;21;100,0;;;0;
 transparencia-sc;20261123-215022;1;api-despesa-macrocontexto;nao-se-aplica;;agregados da área (série anual e mensal), não registros;5;0;0;0;0;5;;;;;;;;0;
 transparencia-sc;20261123-215022;1;api-processo-carga;nao-se-aplica;;data e situação da última carga da despesa;1;0;0;0;0;1;;;;;;;;0;
@@ -53,3 +103,10 @@ transparencia-sc;20261123-215022;1;api-subareainteresse;nao-se-aplica;;lista dos
 transparencia-sc;20261123-215022;1;dados-abertos;nao-se-aplica;;;0;0;2;0;0;0;;;;;;;;0;
 transparencia-sc;20261123-215022;1;despesa-mensal;fonte;;despesa do Executivo estadual de SC;0;0;0;5;0;205284;205284;;;205284;100,0;;;0;
 transparencia-sc;20261123-215022;1;pagina-inicial;nao-se-aplica;;;0;0;1;0;0;0;;;;;;;;0;
+transparencia-sc;20261124-220843;2;api-despesa;fonte;;despesa do Executivo estadual de SC, por grupo de natureza da despesa;5;0;0;0;0;21;21;;;21;100,0;;;0;
+transparencia-sc;20261124-220843;2;api-despesa-macrocontexto;nao-se-aplica;;agregados da área (série anual e mensal), não registros;5;0;0;0;0;5;;;;;;;;0;
+transparencia-sc;20261124-220843;2;api-processo-carga;nao-se-aplica;;data e situação da última carga da despesa;1;0;0;0;0;1;;;;;;;;0;
+transparencia-sc;20261124-220843;2;api-subareainteresse;nao-se-aplica;;lista dos arquivos de dados abertos (um registro por link);1;0;0;0;0;192;;;;;;;;0;
+transparencia-sc;20261124-220843;2;dados-abertos;nao-se-aplica;;;0;0;2;0;0;0;;;;;;;;0;
+transparencia-sc;20261124-220843;2;despesa-mensal;fonte;;despesa do Executivo estadual de SC;0;0;0;5;0;205284;205284;;;205284;100,0;;;0;
+transparencia-sc;20261124-220843;2;pagina-inicial;nao-se-aplica;;;0;0;1;0;0;0;;;;;;;;0;

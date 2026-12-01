@@ -1,9 +1,16 @@
 ﻿fonte;execucao;rodada;papel;nota;situacao;segmentos;commit;commit_sujo;inicio;fim;duracao_min;tentativas;requisicoes;limite_declarado_min;ritmo_configurado_min;ritmo_observado_min;headers_limite;respostas_429
 cndt;20261122-222327;1;principal;;concluida;1;6151cb7;não;2026-11-22 22:23:27;2026-11-22 22:23:30;0;2;2;;36;38,3;;0
+cndt;20261124-220706;2;principal;;concluida;1;f7bedc7;sim;2026-11-24 22:07:06;2026-11-24 22:07:08;0;2;2;;36;40,9;;0
 cnpj;20261122-222329;1;principal;;concluida;1;6151cb7;não;2026-11-22 22:23:29;2026-11-22 22:23:36;0,1;5;5;;36;35,9;;0
+cnpj;20261124-210846;2;evidencia;"teste do download da amostra antes da execução 2 (mesmos arquivos); substituída por 20261124-220258";concluida;1;f8d43be;sim;2026-11-24 21:08:46;2026-11-24 21:11:00;2,2;9;9;;36;3,6;;0
+cnpj;20261124-220258;2;principal;;concluida;1;f7bedc7;sim;2026-11-24 22:02:58;2026-11-24 22:04:48;1,8;9;9;;36;4,4;;0
 pncp;20261122-222915;1;evidencia-429;"interrompida por 429 a ~36 req/min; substituída por 20261122-223518, com limite de 20/min";interrompida-429;1;6151cb7;não;2026-11-22 22:29:15;2026-11-22 22:29:38;0,4;15;15;;36;36,1;;1
 pncp;20261122-223518;1;principal;;concluida;1;6fddfe4;não;2026-11-22 22:35:18;2026-11-22 23:24:47;49,5;560;558;20;12;11,3;;0
+pncp;20261124-221959;2;principal;;concluida;1;f7bedc7;sim;2026-11-24 22:19:59;2026-11-24 23:16:43;56,7;560;556;20;12;9,9;;0
 portal-transparencia;20261122-222619;1;principal;;concluida;1;6151cb7;não;2026-11-22 22:26:19;2026-11-22 22:27:03;0,7;166;166;400;240;227,5;;0
+portal-transparencia;20261124-221033;2;principal;;concluida;1;f7bedc7;sim;2026-11-24 22:10:33;2026-11-24 22:11:17;0,7;172;172;400;240;230,7;;0
 sicaf;20261122-222919;1;principal;;concluida;1;6151cb7;não;2026-11-22 22:29:19;2026-11-22 22:34:21;5;157;157;;36;31;;0
+sicaf;20261124-221243;2;principal;;concluida;1;f7bedc7;sim;2026-11-24 22:12:43;2026-11-24 22:19:13;6,5;155;155;;36;23,7;;0
 transparencia-sc;20261122-222340;1;evidencia;"páginas de consulta são rotas de SPA (404 acessadas direto) e despesa_2011_01.zip não existe (o nome é despesa_2011_1.zip); substituída por 20261123-215022, pela API interna";concluida;1;6151cb7;não;2026-11-22 22:23:40;2026-11-22 22:24:10;0,5;17;15;;36;32,5;;0
 transparencia-sc;20261123-215022;1;principal;;concluida;1;4e192f4;não;2026-11-23 21:50:22;2026-11-23 21:50:56;0,6;21;21;;36;36;x-ratelimit-limit x-ratelimit-remaining;0
+transparencia-sc;20261124-220843;2;principal;;concluida;1;f7bedc7;sim;2026-11-24 22:08:43;2026-11-24 22:09:17;0,6;21;21;;36;36;x-ratelimit-limit x-ratelimit-remaining;0

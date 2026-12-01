@@ -20,7 +20,8 @@
   "marcadores": ["Sem informação", "Sem Informação", "Não informado", "Não Informado"],
   // Rodadas de coleta, pela data de início da execução (faixa inclusiva). A execução 2 entra aqui.
   "rodadas": [
-    { "numero": 1, "inicio": "2026-11-22", "fim": "2026-11-23" }
+    { "numero": 1, "inicio": "2026-11-22", "fim": "2026-11-23" },
+    { "numero": 2, "inicio": "2026-11-24", "fim": "2026-11-25" }
   ],
   // Papel de cada execução ("fonte/id"). Sem entrada: principal, entra nos números da rodada.
   // evidencia-429: aparece só na tabela de 429, fora dos números consolidados.
@@ -33,6 +34,10 @@
     "transparencia-sc/20261122-222340": {
       "papel": "evidencia",
       "nota": "páginas de consulta são rotas de SPA (404 acessadas direto) e despesa_2011_01.zip não existe (o nome é despesa_2011_1.zip); substituída por 20261123-215022, pela API interna"
+    },
+    "cnpj/20261124-210846": {
+      "papel": "evidencia",
+      "nota": "teste do download da amostra antes da execução 2 (mesmos arquivos); substituída por 20261124-220258"
     }
   },
   "fontes": {

@@ -1,5 +1,5 @@
 ﻿fonte;execucao;endpoint;regra;base;avaliados;violacoes;violacoes_pct
-cnpj;20261124-210846;estabelecimentos;situacao_cadastral em {01, 02, 03, 04, 08};cnpj-metadados.pdf;4753435;0;0,0
+cnpj;20261124-220258;estabelecimentos;situacao_cadastral em {01, 02, 03, 04, 08};cnpj-metadados.pdf;4753435;0;0,0
 pncp;20261122-223518;contratacoes-publicacao;modalidadeId entre 1 e 13;Manual API Consultas §5.2;2273;0;0,0
 pncp;20261122-223518;contratacoes-proposta;modalidadeId entre 1 e 13;Manual API Consultas §5.2;250;0;0,0
 pncp;20261122-223518;contratacoes-atualizacao;modalidadeId entre 1 e 13;Manual API Consultas §5.2;300;0;0,0
@@ -9,6 +9,15 @@ pncp;20261122-223518;contratos-atualizacao;dataVigenciaFim >= dataVigenciaInicio
 pncp;20261122-223518;contrato-chave;dataVigenciaFim >= dataVigenciaInicio;lógica;20;0;0,0
 pncp;20261122-223518;compra-contratos;dataVigenciaFim >= dataVigenciaInicio;lógica;24;0;0,0
 pncp;20261122-223518;compra-itens;situacaoCompraItem = 2 (Homologado) <-> temResultado = true;Manual API Consultas §5.6;898;0;0,0
+pncp;20261124-221959;contratacoes-publicacao;modalidadeId entre 1 e 13;Manual API Consultas §5.2;2273;0;0,0
+pncp;20261124-221959;contratacoes-proposta;modalidadeId entre 1 e 13;Manual API Consultas §5.2;250;0;0,0
+pncp;20261124-221959;contratacoes-atualizacao;modalidadeId entre 1 e 13;Manual API Consultas §5.2;300;0;0,0
+pncp;20261124-221959;contratacao-chave;modalidadeId entre 1 e 13;Manual API Consultas §5.2;85;0;0,0
+pncp;20261124-221959;contratos;dataVigenciaFim >= dataVigenciaInicio;lógica;2500;0;0,0
+pncp;20261124-221959;contratos-atualizacao;dataVigenciaFim >= dataVigenciaInicio;lógica;999;0;0,0
+pncp;20261124-221959;contrato-chave;dataVigenciaFim >= dataVigenciaInicio;lógica;20;0;0,0
+pncp;20261124-221959;compra-contratos;dataVigenciaFim >= dataVigenciaInicio;lógica;24;0;0,0
+pncp;20261124-221959;compra-itens;situacaoCompraItem = 2 (Homologado) <-> temResultado = true;Manual API Consultas §5.6;898;0;0,0
 portal-transparencia;20261122-222619;ceis;"dataFimSancao >= dataInicioSancao (""Sem informação"" não conta)";lógica;318;0;0,0
 portal-transparencia;20261122-222619;ceis;"Pessoa Física -> CPF (11 dígitos); demais tipos -> CNPJ (14) em sancionado.codigoFormatado";dicionário de dados;341;0;0,0
 portal-transparencia;20261122-222619;ceis-id;"dataFimSancao >= dataInicioSancao (""Sem informação"" não conta)";lógica;10;0;0,0
@@ -21,6 +30,18 @@ portal-transparencia;20261122-222619;cnep-id;"dataFimSancao >= dataInicioSancao 
 portal-transparencia;20261122-222619;cnep-id;"Pessoa Física -> CPF (11 dígitos); demais tipos -> CNPJ (14) em sancionado.codigoFormatado";dicionário de dados;10;0;0,0
 portal-transparencia;20261122-222619;cnep-cnpj;"dataFimSancao >= dataInicioSancao (""Sem informação"" não conta)";lógica;3;0;0,0
 portal-transparencia;20261122-222619;cnep-cnpj;"Pessoa Física -> CPF (11 dígitos); demais tipos -> CNPJ (14) em sancionado.codigoFormatado";dicionário de dados;14;0;0,0
+portal-transparencia;20261124-221033;ceis;"dataFimSancao >= dataInicioSancao (""Sem informação"" não conta)";lógica;316;0;0,0
+portal-transparencia;20261124-221033;ceis;"Pessoa Física -> CPF (11 dígitos); demais tipos -> CNPJ (14) em sancionado.codigoFormatado";dicionário de dados;343;0;0,0
+portal-transparencia;20261124-221033;ceis-id;"dataFimSancao >= dataInicioSancao (""Sem informação"" não conta)";lógica;10;0;0,0
+portal-transparencia;20261124-221033;ceis-id;"Pessoa Física -> CPF (11 dígitos); demais tipos -> CNPJ (14) em sancionado.codigoFormatado";dicionário de dados;10;0;0,0
+portal-transparencia;20261124-221033;ceis-cnpj;"dataFimSancao >= dataInicioSancao (""Sem informação"" não conta)";lógica;43;0;0,0
+portal-transparencia;20261124-221033;ceis-cnpj;"Pessoa Física -> CPF (11 dígitos); demais tipos -> CNPJ (14) em sancionado.codigoFormatado";dicionário de dados;43;0;0,0
+portal-transparencia;20261124-221033;cnep;"dataFimSancao >= dataInicioSancao (""Sem informação"" não conta)";lógica;19;0;0,0
+portal-transparencia;20261124-221033;cnep;"Pessoa Física -> CPF (11 dígitos); demais tipos -> CNPJ (14) em sancionado.codigoFormatado";dicionário de dados;298;0;0,0
+portal-transparencia;20261124-221033;cnep-id;"dataFimSancao >= dataInicioSancao (""Sem informação"" não conta)";lógica;1;0;0,0
+portal-transparencia;20261124-221033;cnep-id;"Pessoa Física -> CPF (11 dígitos); demais tipos -> CNPJ (14) em sancionado.codigoFormatado";dicionário de dados;10;0;0,0
+portal-transparencia;20261124-221033;cnep-cnpj;"dataFimSancao >= dataInicioSancao (""Sem informação"" não conta)";lógica;2;0;0,0
+portal-transparencia;20261124-221033;cnep-cnpj;"Pessoa Física -> CPF (11 dígitos); demais tipos -> CNPJ (14) em sancionado.codigoFormatado";dicionário de dados;17;0;0,0
 sicaf;20261122-222919;contratos;dataVigenciaFinal >= dataVigenciaInicial;lógica;58;0;0,0
 sicaf;20261122-222919;contratos;contratoExcluido = true <-> dataHoraExclusao preenchida;lógica;58;0;0,0
 sicaf;20261122-222919;contratos-fim-vigencia;dataVigenciaFinal >= dataVigenciaInicial;lógica;89;0;0,0
@@ -29,4 +50,13 @@ sicaf;20261122-222919;contratos-fornecedor;dataVigenciaFinal >= dataVigenciaInic
 sicaf;20261122-222919;contratos-fornecedor;contratoExcluido = true <-> dataHoraExclusao preenchida;lógica;16;0;0,0
 sicaf;20261122-222919;contratos-itens;dataVigenciaFinal >= dataVigenciaInicial;lógica;94;0;0,0
 sicaf;20261122-222919;contratos-itens;contratoExcluido = true <-> dataHoraExclusaoContrato preenchida;lógica;94;0;0,0
+sicaf;20261124-221243;contratos;dataVigenciaFinal >= dataVigenciaInicial;lógica;90;0;0,0
+sicaf;20261124-221243;contratos;contratoExcluido = true <-> dataHoraExclusao preenchida;lógica;90;0;0,0
+sicaf;20261124-221243;contratos-fim-vigencia;dataVigenciaFinal >= dataVigenciaInicial;lógica;108;0;0,0
+sicaf;20261124-221243;contratos-fim-vigencia;contratoExcluido = true <-> dataHoraExclusao preenchida;lógica;108;0;0,0
+sicaf;20261124-221243;contratos-fornecedor;dataVigenciaFinal >= dataVigenciaInicial;lógica;10;0;0,0
+sicaf;20261124-221243;contratos-fornecedor;contratoExcluido = true <-> dataHoraExclusao preenchida;lógica;10;0;0,0
+sicaf;20261124-221243;contratos-itens;dataVigenciaFinal >= dataVigenciaInicial;lógica;135;0;0,0
+sicaf;20261124-221243;contratos-itens;contratoExcluido = true <-> dataHoraExclusaoContrato preenchida;lógica;135;0;0,0
 transparencia-sc;20261123-215022;api-despesa;vlpago <= vlliquidado <= vlempenhado;Lei 4.320/64, arts. 58-65;21;0;0,0
+transparencia-sc;20261124-220843;api-despesa;vlpago <= vlliquidado <= vlempenhado;Lei 4.320/64, arts. 58-65;21;0;0,0
