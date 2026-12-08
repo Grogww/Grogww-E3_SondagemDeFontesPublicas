@@ -23,6 +23,7 @@ public static class Saida
         Gravar429(Path.Combine(pasta, "limite-429.csv"), execucoes);
         GravarRecorte(Path.Combine(pasta, "recorte-sc.csv"), principais);
         GravarCampos(Path.Combine(pasta, "campos.csv"), principais);
+        GravarComparacao(Path.Combine(pasta, "comparacao.csv"), principais);
         GravarResumo(Path.Combine(pasta, "resumo.md"), execucoes, regras, defasagem);
     }
 
@@ -116,6 +117,101 @@ public static class Saida
         csv.Salvar(caminho);
     }
 
+    // ---------- comparação entre execuções ----------
+    // Só fatos: os números das duas rodadas lado a lado, sem limiar nem rótulo de estável/instável.
+
+    /// <summary>Pares (execução 1, execução 2) por fonte, entre as execuções principais.</summary>
+    private static List<(PerfilExecucao A, PerfilExecucao B)> Pares(List<PerfilExecucao> principais) =>
+        principais.GroupBy(e => e.Fonte).OrderBy(g => g.Key)
+            .Select(g => (A: g.FirstOrDefault(e => e.Rodada == 1), B: g.FirstOrDefault(e => e.Rodada == 2)))
+            .Where(p => p.A is not null && p.B is not null)
+            .Select(p => (p.A!, p.B!)).ToList();
+
+    private static void GravarComparacao(string caminho, List<PerfilExecucao> principais)
+    {
+        var csv = new Csv("fonte", "endpoint", "execucao_1", "execucao_2", "inicio_1", "inicio_2", "status_1", "status_2",
+            "requisicoes_1", "requisicoes_2", "erros_1", "erros_2", "retentativas_1", "retentativas_2",
+            "latencia_p50_ms_1", "latencia_p50_ms_2", "razao_p50", "latencia_p95_ms_1", "latencia_p95_ms_2", "razao_p95",
+            "campos_1", "campos_2", "registros_1", "registros_2");
+        foreach (var (a, b) in Pares(principais))
+        foreach (var ep in a.Endpoints.Keys.Union(b.Endpoints.Keys).Order(StringComparer.Ordinal))
+        {
+            var ma = a.Endpoints.GetValueOrDefault(ep);
+            var mb = b.Endpoints.GetValueOrDefault(ep);
+            var ca = a.Campos.PorEndpoint.GetValueOrDefault(ep);
+            var cb = b.Campos.PorEndpoint.GetValueOrDefault(ep);
+            double? p50a = P(ma, 0.5), p50b = P(mb, 0.5), p95a = P(ma, 0.95), p95b = P(mb, 0.95);
+            csv.Linha(a.Fonte, ep, a.Id, b.Id, Inicio(a), Inicio(b), ma is null ? null : Status(ma), mb is null ? null : Status(mb),
+                ma?.Requisicoes, mb?.Requisicoes, ma?.Falhas, mb?.Falhas, ma?.Retentativas, mb?.Retentativas,
+                Num(p50a), Num(p50b), Fator(p50a, p50b), Num(p95a), Num(p95b), Fator(p95a, p95b),
+                ca?.Campos.Count, cb?.Campos.Count, ca?.Registros, cb?.Registros);
+        }
+        csv.Salvar(caminho);
+    }
+
+    private static void ResumoComparacao(StringBuilder md, List<PerfilExecucao> principais)
+    {
+        var pares = Pares(principais);
+        if (pares.Count == 0) return;
+        md.AppendLine("## Comparação entre as execuções 1 e 2");
+        md.AppendLine();
+        md.AppendLine("Números das duas execuções lado a lado; *×* é a razão execução 2 ÷ execução 1. Sem limiar nem julgamento de estabilidade: a leitura fica na análise. Detalhe por endpoint em `comparacao.csv`.");
+        md.AppendLine();
+        md.AppendLine("| Fonte | Início 1 | Início 2 | Duração (min) | Ritmo observado (/min) | Retentativas | Taxa de erro | p50 (ms) | p95 (ms) |");
+        md.AppendLine("|---|---|---|---|---|---|---|---|---|");
+        foreach (var (a, b) in pares)
+        {
+            var la = a.Endpoints.Values.SelectMany(m => m.Latencias).ToList();
+            var lb = b.Endpoints.Values.SelectMany(m => m.Latencias).ToList();
+            double? p50a = PerfilRequisicoes.Percentil(la, 0.5), p50b = PerfilRequisicoes.Percentil(lb, 0.5);
+            double? p95a = PerfilRequisicoes.Percentil(la, 0.95), p95b = PerfilRequisicoes.Percentil(lb, 0.95);
+            md.AppendLine($"| {a.Fonte} | {Inicio(a)} | {Inicio(b)} | {Num(Duracao(a))} → {Num(Duracao(b))} | {Num(a.RitmoObservado)} → {Num(b.RitmoObservado)} | {a.Endpoints.Values.Sum(m => m.Retentativas)} → {b.Endpoints.Values.Sum(m => m.Retentativas)} | {Pct(TaxaErro(a))}% → {Pct(TaxaErro(b))}% | {Num(p50a)} → {Num(p50b)} ({Fator(p50a, p50b)}) | {Num(p95a)} → {Num(p95b)} ({Fator(p95a, p95b)}) |");
+        }
+        md.AppendLine();
+
+        md.AppendLine("**O que mudou entre as execuções** (endpoints com mudança nos códigos de status, nos campos ou com registros zerados):");
+        md.AppendLine();
+        var algum = false;
+        foreach (var (a, b) in pares)
+        foreach (var ep in a.Endpoints.Keys.Union(b.Endpoints.Keys).Order(StringComparer.Ordinal))
+        {
+            var mudancas = new List<string>();
+            var ma = a.Endpoints.GetValueOrDefault(ep);
+            var mb = b.Endpoints.GetValueOrDefault(ep);
+            if (ma is null || mb is null) mudancas.Add($"presente só na execução {(ma is null ? 2 : 1)}");
+            else if (!ma.PorStatus.Keys.SequenceEqual(mb.PorStatus.Keys))
+                mudancas.Add($"status {Status(ma)} → {Status(mb)}");
+
+            var ca = a.Campos.PorEndpoint.GetValueOrDefault(ep);
+            var cb = b.Campos.PorEndpoint.GetValueOrDefault(ep);
+            long ra = ca?.Registros ?? 0, rb = cb?.Registros ?? 0;
+            if ((ra > 0) != (rb > 0)) mudancas.Add($"registros {ra} → {rb}");
+            else if (ra > 0 && rb > 0)
+            {
+                var novos = cb!.Campos.Keys.Except(ca!.Campos.Keys).Order(StringComparer.Ordinal).ToList();
+                var saiu = ca.Campos.Keys.Except(cb.Campos.Keys).Order(StringComparer.Ordinal).ToList();
+                if (novos.Count + saiu.Count > 0)
+                    mudancas.Add($"campos {ca.Campos.Count} → {cb.Campos.Count}"
+                        + (novos.Count > 0 ? $"; entraram {Lista(novos)}" : "")
+                        + (saiu.Count > 0 ? $"; saíram {Lista(saiu)}" : ""));
+            }
+            if (mudancas.Count == 0) continue;
+            md.AppendLine($"- `{a.Fonte}/{ep}`: {string.Join("; ", mudancas)}.");
+            algum = true;
+        }
+        if (!algum) md.AppendLine("- Nenhuma.");
+        md.AppendLine();
+    }
+
+    private static double? P(MetricasEndpoint? m, double q) => m is null ? null : PerfilRequisicoes.Percentil(m.Latencias, q);
+    private static string? Fator(double? a, double? b) => a is > 0 && b is not null ? "×" + (b.Value / a.Value).ToString("0.0", Br) : null;
+    private static double? TaxaErro(PerfilExecucao e) => Razao(e.Endpoints.Values.Sum(m => m.Falhas), e.Endpoints.Values.Sum(m => m.Requisicoes));
+    private static readonly string[] DiasSemana = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+    private static string Inicio(PerfilExecucao e) =>
+        $"{DiasSemana[(int)e.Segmentos[0].Inicio.DayOfWeek]} {e.Segmentos[0].Inicio:dd/MM HH:mm}";
+    private static string Lista(List<string> xs) =>
+        string.Join(", ", xs.Take(10).Select(x => $"`{x}`")) + (xs.Count > 10 ? $" (+{xs.Count - 10})" : "");
+
     // ---------- resumo.md ----------
 
     private static void GravarResumo(string caminho, List<PerfilExecucao> execucoes, RegrasPerfil regras, List<Defasagem.Linha> defasagem)
@@ -186,6 +282,8 @@ public static class Saida
             md.AppendLine("*Onde* é o endpoint e campo com a data mais recente da execução; os demais estão em `defasagem.csv`.");
             md.AppendLine();
         }
+
+        ResumoComparacao(md, principais);
 
         // Execuções guardadas como evidência (sem 429): fora dos números, mas registradas.
         var evidencias = execucoes.Where(e => !e.Papel.Principal && e.Eventos429.Count == 0).ToList();

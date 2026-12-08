@@ -1,6 +1,6 @@
 # Perfil das execuções da sondagem
 
-Gerado em 2026-12-07 22:23 a partir de `dados/`, sem acesso à rede. Detalhes completos nos CSV desta pasta.
+Gerado em 2026-12-08 10:29 a partir de `dados/`, sem acesso à rede. Detalhes completos nos CSV desta pasta.
 
 **Como ler:**
 - **Requisição** é a tentativa final de cada chamada; repetições por 5xx ou timeout aparecem em *retentativas*.
@@ -58,6 +58,32 @@ Gerado em 2026-12-07 22:23 a partir de `dados/`, sem acesso à rede. Detalhes co
 | transparencia-sc | 20261124-220843 | 2 | 2026-11-24 22:08 | 2026-11-16 02:50 | `api-processo-carga.status.DESPESA.dataexecucao` (execução da última carga da despesa) | 8,8 | 0 |
 
 *Onde* é o endpoint e campo com a data mais recente da execução; os demais estão em `defasagem.csv`.
+
+## Comparação entre as execuções 1 e 2
+
+Números das duas execuções lado a lado; *×* é a razão execução 2 ÷ execução 1. Sem limiar nem julgamento de estabilidade: a leitura fica na análise. Detalhe por endpoint em `comparacao.csv`.
+
+| Fonte | Início 1 | Início 2 | Duração (min) | Ritmo observado (/min) | Retentativas | Taxa de erro | p50 (ms) | p95 (ms) |
+|---|---|---|---|---|---|---|---|---|
+| cndt | dom 22/11 22:23 | ter 24/11 22:07 | 0 → 0 | 38,3 → 40,9 | 0 → 0 | 0,0% → 0,0% | 292,8 → 298,4 (×1,0) | 338,9 → 388,7 (×1,1) |
+| cnpj | dom 22/11 22:23 | ter 24/11 22:02 | 0,1 → 1,8 | 35,9 → 4,4 | 0 → 0 | 0,0% → 0,0% | 252,9 → 287,3 (×1,1) | 368,5 → 56075,9 (×152,2) |
+| pncp | dom 22/11 22:35 | ter 24/11 22:19 | 49,5 → 56,7 | 11,3 → 9,9 | 2 → 4 | 0,2% → 0,4% | 45,7 → 38,6 (×0,8) | 892,7 → 8781,6 (×9,8) |
+| portal-transparencia | dom 22/11 22:26 | ter 24/11 22:10 | 0,7 → 0,7 | 227,5 → 230,7 | 0 → 0 | 0,0% → 0,0% | 100,7 → 101,9 (×1,0) | 223,3 → 223,1 (×1,0) |
+| sicaf | dom 22/11 22:29 | ter 24/11 22:12 | 5 → 6,5 | 31 → 23,7 | 0 → 0 | 0,0% → 0,0% | 251,1 → 976,7 (×3,9) | 1716,3 → 5817 (×3,4) |
+| transparencia-sc | seg 23/11 21:50 | ter 24/11 22:08 | 0,6 → 0,6 | 36 → 36 | 0 → 0 | 0,0% → 0,0% | 191,4 → 192,2 (×1,0) | 548,2 → 441,4 (×0,8) |
+
+**O que mudou entre as execuções** (endpoints com mudança nos códigos de status, nos campos ou com registros zerados):
+
+- `cnpj/dominio-cnaes`: presente só na execução 2; registros 0 → 1359.
+- `cnpj/ecf-lucro-arbitrado`: presente só na execução 2; registros 0 → 8284.
+- `cnpj/empresas`: presente só na execução 2; registros 0 → 4494860.
+- `cnpj/estabelecimentos`: presente só na execução 2; registros 0 → 4753435.
+- `pncp/instrumentos-cobranca`: status 200×3 → 500×1; registros 300 → 0.
+- `sicaf/arp-itens-fornecedor`: registros 2 → 0.
+- `sicaf/fornecedores`: campos 13 → 27; entraram `email`, `linhasFornecimento`, `linhasFornecimento[]`, `linhasFornecimento[].codigoCatmat`, `linhasFornecimento[].codigoCatser`, `linhasFornecimento[].descricao`, `naturezaJuridicaCodigoRFB`, `nomeFantasia`, `socios`, `socios[]` (+6); saíram `habilitadoLicitar`, `naturezaJuridicaId`.
+- `sicaf/fornecedores-cnpj`: campos 13 → 27; entraram `email`, `linhasFornecimento`, `linhasFornecimento[]`, `linhasFornecimento[].codigoCatmat`, `linhasFornecimento[].codigoCatser`, `linhasFornecimento[].descricao`, `naturezaJuridicaCodigoRFB`, `nomeFantasia`, `socios`, `socios[]` (+6); saíram `habilitadoLicitar`, `naturezaJuridicaId`.
+- `sicaf/fornecedores-filtro`: campos 13 → 27; entraram `email`, `linhasFornecimento`, `linhasFornecimento[]`, `linhasFornecimento[].codigoCatmat`, `linhasFornecimento[].codigoCatser`, `linhasFornecimento[].descricao`, `naturezaJuridicaCodigoRFB`, `nomeFantasia`, `socios`, `socios[]` (+6); saíram `habilitadoLicitar`, `naturezaJuridicaId`.
+- `sicaf/resultados-fornecedor`: registros 12 → 0.
 
 ## Execuções guardadas como evidência
 
