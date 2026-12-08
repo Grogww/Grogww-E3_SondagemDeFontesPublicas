@@ -144,7 +144,7 @@ public static class Qualidade
     }
 
     /// <summary>Registros das respostas 2xx em JSON: lista na raiz, em data/resultado, no atributo indicado ou o próprio objeto.</summary>
-    private static IEnumerable<JsonElement> Registros(string pastaBruto, string endpoint, string? lista = null)
+    internal static IEnumerable<JsonElement> Registros(string pastaBruto, string endpoint, string? lista = null)
     {
         var arquivo = Path.Combine(pastaBruto, endpoint + ".jsonl");
         if (!File.Exists(arquivo)) yield break;
@@ -177,7 +177,7 @@ public static class Qualidade
         return e.ValueKind == JsonValueKind.Null ? null : e;
     }
 
-    private static string? Texto(JsonElement r, string campo) =>
+    internal static string? Texto(JsonElement r, string campo) =>
         Valor(r, campo) is { ValueKind: JsonValueKind.String } v && v.GetString()!.Trim() is { Length: > 0 } s ? s : null;
 
     private static int? Int(JsonElement r, string campo) => Valor(r, campo) switch

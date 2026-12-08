@@ -21,7 +21,8 @@
   // Rodadas de coleta, pela data de início da execução (faixa inclusiva). A execução 2 entra aqui.
   "rodadas": [
     { "numero": 1, "inicio": "2026-11-22", "fim": "2026-11-23" },
-    { "numero": 2, "inicio": "2026-11-24", "fim": "2026-11-25" }
+    { "numero": 2, "inicio": "2026-11-24", "fim": "2026-11-25",
+      "nota": "as execuções rodaram com alterações ainda não commitadas sobre f7bedc7 (commit marcado com *). As alterações pendentes eram as da sonda do CNPJ (download da amostra pelo endereço WebDAV) e as do perfilador para o dump, commitadas em e7ff0cc (24/11/2026 22:26), logo após a rodada. As sondas das demais fontes não mudaram entre f7bedc7 e e7ff0cc." }
   ],
   // Papel de cada execução ("fonte/id"). Sem entrada: principal, entra nos números da rodada.
   // evidencia-429: aparece só na tabela de 429, fora dos números consolidados.

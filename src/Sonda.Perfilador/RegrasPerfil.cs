@@ -37,6 +37,8 @@ public sealed class Rodada
     public int Numero { get; set; }
     public DateOnly Inicio { get; set; }
     public DateOnly Fim { get; set; }
+    /// <summary>Observação sobre a rodada, levada para o resumo (ex.: commit do código usado).</summary>
+    public string? Nota { get; set; }
 }
 
 public sealed class PapelExecucao

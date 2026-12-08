@@ -49,7 +49,9 @@ foreach (var pastaFonte in Directory.EnumerateDirectories(pastaDados).Order())
 if (execucoes.Count == 0) { Console.Error.WriteLine("Nenhuma execução encontrada com esse filtro."); return 2; }
 
 Directory.CreateDirectory(saida);
-Saida.Gravar(saida, execucoes, regras);
+var defasagem = Defasagem.Calcular(pastaDados, execucoes);
+Defasagem.Gravar(Path.Combine(saida, "defasagem.csv"), defasagem);
+Saida.Gravar(saida, execucoes, regras, defasagem);
 Qualidade.Gravar(Path.Combine(saida, "qualidade.csv"), pastaDados, execucoes);
 Console.WriteLine($"{execucoes.Count} execuções perfiladas. Saída: {saida}");
 return 0;

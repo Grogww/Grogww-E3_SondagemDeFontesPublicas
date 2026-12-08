@@ -15,7 +15,7 @@ public static class Saida
     private static readonly NumberFormatInfo Br = new() { NumberDecimalSeparator = ",", NumberGroupSeparator = "" };
     private static readonly UTF8Encoding Utf8Bom = new(true);
 
-    public static void Gravar(string pasta, List<PerfilExecucao> execucoes, RegrasPerfil regras)
+    public static void Gravar(string pasta, List<PerfilExecucao> execucoes, RegrasPerfil regras, List<Defasagem.Linha> defasagem)
     {
         var principais = execucoes.Where(e => e.Papel.Principal).ToList();
         GravarExecucoes(Path.Combine(pasta, "execucoes.csv"), execucoes);
@@ -23,7 +23,7 @@ public static class Saida
         Gravar429(Path.Combine(pasta, "limite-429.csv"), execucoes);
         GravarRecorte(Path.Combine(pasta, "recorte-sc.csv"), principais);
         GravarCampos(Path.Combine(pasta, "campos.csv"), principais);
-        GravarResumo(Path.Combine(pasta, "resumo.md"), execucoes, regras);
+        GravarResumo(Path.Combine(pasta, "resumo.md"), execucoes, regras, defasagem);
     }
 
     // ---------- CSV ----------
@@ -118,7 +118,7 @@ public static class Saida
 
     // ---------- resumo.md ----------
 
-    private static void GravarResumo(string caminho, List<PerfilExecucao> execucoes, RegrasPerfil regras)
+    private static void GravarResumo(string caminho, List<PerfilExecucao> execucoes, RegrasPerfil regras, List<Defasagem.Linha> defasagem)
     {
         var uf = regras.Uf;
         var principais = execucoes.Where(e => e.Papel.Principal).ToList();
@@ -136,6 +136,10 @@ public static class Saida
         md.AppendLine($"- **Preenchido** = valor não nulo, não vazio e diferente dos marcadores ({string.Join(", ", regras.Marcadores.Select(x => $"\"{x}\""))}). Em listas, o registro conta como preenchido se algum elemento tiver valor.");
         md.AppendLine($"- **% {uf}** é calculado sobre os registros **com UF**. *Sem UF* são registros em que o campo de UF veio nulo ou vazio, o que também é um achado de completude. Quando todos vêm sem UF, o % fica \"—\". A *nota* de cada endpoint diz a que UF o campo se refere.");
         md.AppendLine("- No recorte por **junção** (ex.: Empresas do CNPJ, sem UF própria), o registro é de SC quando a chave aparece em algum registro de SC do endpoint ligado; *sem UF* são as chaves que não aparecem nele.");
+        md.AppendLine($"- **% {uf} não estima a participação de {uf} na base.** As amostras não são aleatórias: vêm das primeiras páginas, de janelas de data e de filtros escolhidos na sondagem. O % descreve a amostra coletada; serve para saber se o recorte por UF funciona, não para medir o peso de {uf} na fonte.");
+        md.AppendLine("- **Sem UF de Empresas do CNPJ não é falta de preenchimento.** O arquivo de Empresas não tem UF; ela vem da junção com o de Estabelecimentos, e só uma parte de cada um foi baixada. *Sem UF* são as empresas cujo estabelecimento está em outra parte, por isso o número é alto e o de SC é baixo.");
+        md.AppendLine("- **No CEIS/CNEP a UF é a do órgão sancionador**, não a da empresa sancionada. Uma sanção \"de SC\" foi aplicada por um órgão de SC; a empresa pode ser de qualquer estado, e uma empresa de SC sancionada por órgão federal ou de outro estado não entra como SC.");
+        md.AppendLine("- **Defasagem** = início da execução − data mais recente que a fonte entregava (campo de atualização ou de referência de cada fonte). Campo só com data: dias inteiros. Datas posteriores à coleta ficam de fora do máximo e são contadas à parte. Detalhe por endpoint e campo em `defasagem.csv`.");
         md.AppendLine("- Execuções marcadas como **evidência de 429** em `config/perfil.json` aparecem só na seção de limite de acessos, e as marcadas como **evidência** só na lista de evidências; ambas ficam fora dos números das rodadas.");
         md.AppendLine();
 
@@ -144,6 +148,11 @@ public static class Saida
         {
             md.AppendLine(grupo.Key is { } r ? $"## Execução {r}: visão geral" : "## Execuções fora de rodada: visão geral");
             md.AppendLine();
+            if (regras.Rodadas.FirstOrDefault(x => x.Numero == grupo.Key)?.Nota is { } notaRodada)
+            {
+                md.AppendLine($"*Nota:* {notaRodada}");
+                md.AppendLine();
+            }
             md.AppendLine($"| Fonte | Execução | Situação | Req. | OK | Vazio | Sem conteúdo | Erro | Taxa de erro | p50 (ms) | p95 (ms) | Registros | {uf} | Sem UF |");
             md.AppendLine("|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|");
             foreach (var e in grupo.OrderBy(x => x.Fonte))
@@ -157,6 +166,24 @@ public static class Saida
             }
             md.AppendLine();
             md.AppendLine($"*Registros*, *{uf}* e *Sem UF* somam todos os endpoints, inclusive detalhes que repetem registros das listas; por endpoint, veja as seções de cada fonte.");
+            md.AppendLine();
+        }
+
+        // Defasagem de atualização
+        var porExec = Defasagem.PorExecucao(defasagem).OrderBy(l => l.Fonte).ThenBy(l => l.Rodada).ToList();
+        if (porExec.Count > 0)
+        {
+            md.AppendLine("## Defasagem de atualização");
+            md.AppendLine();
+            md.AppendLine("| Fonte | Execução | Rodada | Coleta | Data mais recente | Onde | Defasagem (dias) | Posteriores à coleta |");
+            md.AppendLine("|---|---|--:|---|---|---|--:|--:|");
+            foreach (var l in porExec)
+            {
+                var posteriores = defasagem.Where(x => x.Fonte == l.Fonte && x.Execucao == l.Execucao).Sum(x => x.Posteriores);
+                md.AppendLine($"| {l.Fonte} | {l.Execucao} | {l.Rodada} | {l.Coleta:yyyy-MM-dd HH:mm} | {Defasagem.Formatar(l)} | `{l.Endpoint}.{l.Campo}` ({l.Nota}) | {Defasagem.Dias(l)} | {posteriores} |");
+            }
+            md.AppendLine();
+            md.AppendLine("*Onde* é o endpoint e campo com a data mais recente da execução; os demais estão em `defasagem.csv`.");
             md.AppendLine();
         }
 

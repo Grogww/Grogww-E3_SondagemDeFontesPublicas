@@ -1,6 +1,6 @@
 # Perfil das execuções da sondagem
 
-Gerado em 2026-11-25 05:45 a partir de `dados/`, sem acesso à rede. Detalhes completos nos CSV desta pasta.
+Gerado em 2026-12-07 22:23 a partir de `dados/`, sem acesso à rede. Detalhes completos nos CSV desta pasta.
 
 **Como ler:**
 - **Requisição** é a tentativa final de cada chamada; repetições por 5xx ou timeout aparecem em *retentativas*.
@@ -11,6 +11,10 @@ Gerado em 2026-11-25 05:45 a partir de `dados/`, sem acesso à rede. Detalhes co
 - **Preenchido** = valor não nulo, não vazio e diferente dos marcadores ("Sem informação", "Sem Informação", "Não informado", "Não Informado"). Em listas, o registro conta como preenchido se algum elemento tiver valor.
 - **% SC** é calculado sobre os registros **com UF**. *Sem UF* são registros em que o campo de UF veio nulo ou vazio, o que também é um achado de completude. Quando todos vêm sem UF, o % fica "—". A *nota* de cada endpoint diz a que UF o campo se refere.
 - No recorte por **junção** (ex.: Empresas do CNPJ, sem UF própria), o registro é de SC quando a chave aparece em algum registro de SC do endpoint ligado; *sem UF* são as chaves que não aparecem nele.
+- **% SC não estima a participação de SC na base.** As amostras não são aleatórias: vêm das primeiras páginas, de janelas de data e de filtros escolhidos na sondagem. O % descreve a amostra coletada; serve para saber se o recorte por UF funciona, não para medir o peso de SC na fonte.
+- **Sem UF de Empresas do CNPJ não é falta de preenchimento.** O arquivo de Empresas não tem UF; ela vem da junção com o de Estabelecimentos, e só uma parte de cada um foi baixada. *Sem UF* são as empresas cujo estabelecimento está em outra parte, por isso o número é alto e o de SC é baixo.
+- **No CEIS/CNEP a UF é a do órgão sancionador**, não a da empresa sancionada. Uma sanção "de SC" foi aplicada por um órgão de SC; a empresa pode ser de qualquer estado, e uma empresa de SC sancionada por órgão federal ou de outro estado não entra como SC.
+- **Defasagem** = início da execução − data mais recente que a fonte entregava (campo de atualização ou de referência de cada fonte). Campo só com data: dias inteiros. Datas posteriores à coleta ficam de fora do máximo e são contadas à parte. Detalhe por endpoint e campo em `defasagem.csv`.
 - Execuções marcadas como **evidência de 429** em `config/perfil.json` aparecem só na seção de limite de acessos, e as marcadas como **evidência** só na lista de evidências; ambas ficam fora dos números das rodadas.
 
 ## Execução 1: visão geral
@@ -28,6 +32,8 @@ Gerado em 2026-11-25 05:45 a partir de `dados/`, sem acesso à rede. Detalhes co
 
 ## Execução 2: visão geral
 
+*Nota:* as execuções rodaram com alterações ainda não commitadas sobre f7bedc7 (commit marcado com *). As alterações pendentes eram as da sonda do CNPJ (download da amostra pelo endereço WebDAV) e as do perfilador para o dump, commitadas em e7ff0cc (24/11/2026 22:26), logo após a rodada. As sondas das demais fontes não mudaram entre f7bedc7 e e7ff0cc.
+
 | Fonte | Execução | Situação | Req. | OK | Vazio | Sem conteúdo | Erro | Taxa de erro | p50 (ms) | p95 (ms) | Registros | SC | Sem UF |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | cndt | 20261124-220706 | concluida | 2 | 2 | 0 | 0 | 0 | 0,0% | 298,4 | 388,7 | 0 | 0 | 0 |
@@ -38,6 +44,20 @@ Gerado em 2026-11-25 05:45 a partir de `dados/`, sem acesso à rede. Detalhes co
 | transparencia-sc | 20261124-220843 | concluida | 21 | 21 | 0 | 0 | 0 | 0,0% | 192,2 | 441,4 | 205503 | 205305 | 0 |
 
 *Registros*, *SC* e *Sem UF* somam todos os endpoints, inclusive detalhes que repetem registros das listas; por endpoint, veja as seções de cada fonte.
+
+## Defasagem de atualização
+
+| Fonte | Execução | Rodada | Coleta | Data mais recente | Onde | Defasagem (dias) | Posteriores à coleta |
+|---|---|--:|---|---|---|--:|--:|
+| cnpj | 20261124-220258 | 2 | 2026-11-24 22:02 | 2026-10-10 | `estabelecimentos.data_situacao_cadastral` (evento cadastral mais recente no dump amostrado) | 45 | 0 |
+| pncp | 20261122-223518 | 1 | 2026-11-22 22:35 | 2026-11-22 15:30 | `contratacoes-proposta.dataAtualizacaoGlobal` (última atualização do registro ou de seus filhos) | 0,3 | 0 |
+| pncp | 20261124-221959 | 2 | 2026-11-24 22:19 | 2026-11-24 | `atas.dataAtualizacaoGlobal` (última atualização do registro ou de seus filhos) | 0 | 0 |
+| portal-transparencia | 20261122-222619 | 1 | 2026-11-22 22:26 | 2026-11-19 | `ceis.dataReferencia` (data de referência da carga do cadastro) | 3 | 0 |
+| portal-transparencia | 20261124-221033 | 2 | 2026-11-24 22:10 | 2026-11-24 | `ceis.dataReferencia` (data de referência da carga do cadastro) | 0 | 0 |
+| transparencia-sc | 20261123-215022 | 1 | 2026-11-23 21:50 | 2026-11-16 02:50 | `api-processo-carga.status.DESPESA.dataexecucao` (execução da última carga da despesa) | 7,8 | 0 |
+| transparencia-sc | 20261124-220843 | 2 | 2026-11-24 22:08 | 2026-11-16 02:50 | `api-processo-carga.status.DESPESA.dataexecucao` (execução da última carga da despesa) | 8,8 | 0 |
+
+*Onde* é o endpoint e campo com a data mais recente da execução; os demais estão em `defasagem.csv`.
 
 ## Execuções guardadas como evidência
 

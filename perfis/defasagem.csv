@@ -1,0 +1,77 @@
+﻿fonte;execucao;rodada;endpoint;campo;nota;coleta;valores_data;valores_nao_data;posteriores_coleta;mais_recente;granularidade;defasagem_dias
+cnpj;20261124-220258;2;estabelecimentos;data_situacao_cadastral;evento cadastral mais recente no dump amostrado;2026-11-24 22:02:58;4742043;11392;0;2026-10-10;data;45
+cnpj;20261124-220258;2;estabelecimentos;data_inicio_atividade;abertura mais recente no dump amostrado;2026-11-24 22:02:58;4753435;0;0;2026-09-30;data;55
+pncp;20261122-223518;1;atas;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;1500;0;0;2026-11-21;data;1
+pncp;20261122-223518;1;atas;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;1500;0;0;2026-11-21;data;1
+pncp;20261122-223518;1;atas-atualizacao;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;1000;0;0;2026-11-06;data;16
+pncp;20261122-223518;1;atas-atualizacao;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;1000;0;0;2026-11-06;data;16
+pncp;20261122-223518;1;compra-atas;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;59;0;0;2026-11-05 11:51;data e hora;17,4
+pncp;20261122-223518;1;compra-atas;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;59;0;0;2026-11-05 11:51;data e hora;17,4
+pncp;20261122-223518;1;compra-contratos;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;24;0;0;2026-11-17 15:56;data e hora;5,3
+pncp;20261122-223518;1;compra-contratos;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;24;0;0;2026-11-17 15:56;data e hora;5,3
+pncp;20261122-223518;1;compra-item-resultados;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;0;0;0;;;
+pncp;20261122-223518;1;compra-item-resultados;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;117;0;0;2026-11-19 17:09;data e hora;3,2
+pncp;20261122-223518;1;compra-itens;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;0;0;0;;;
+pncp;20261122-223518;1;compra-itens;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;898;0;0;2026-11-19 17:09;data e hora;3,2
+pncp;20261122-223518;1;contratacao-chave;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;85;0;0;2026-11-19 17:09;data e hora;3,2
+pncp;20261122-223518;1;contratacao-chave;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;85;0;0;2026-10-26 10:34;data e hora;27,5
+pncp;20261122-223518;1;contratacoes-atualizacao;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;300;0;0;2026-11-04 00:00;data e hora;18,9
+pncp;20261122-223518;1;contratacoes-atualizacao;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;300;0;0;2026-11-04 00:00;data e hora;18,9
+pncp;20261122-223518;1;contratacoes-proposta;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;250;0;0;2026-11-22 15:30;data e hora;0,3
+pncp;20261122-223518;1;contratacoes-proposta;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;250;0;0;2026-11-22 15:30;data e hora;0,3
+pncp;20261122-223518;1;contratacoes-publicacao;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;2273;0;0;2026-11-19 17:09;data e hora;3,2
+pncp;20261122-223518;1;contratacoes-publicacao;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;2273;0;0;2026-11-19 12:45;data e hora;3,4
+pncp;20261122-223518;1;contrato-chave;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;20;0;0;2026-10-06 07:12;data e hora;47,6
+pncp;20261122-223518;1;contrato-chave;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;20;0;0;2026-10-06 07:12;data e hora;47,6
+pncp;20261122-223518;1;contratos;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;2500;0;0;2026-11-20 18:03;data e hora;2,2
+pncp;20261122-223518;1;contratos;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;2500;0;0;2026-11-20 18:03;data e hora;2,2
+pncp;20261122-223518;1;contratos-atualizacao;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;1000;0;0;2026-11-06 09:03;data e hora;16,6
+pncp;20261122-223518;1;contratos-atualizacao;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;1000;0;0;2026-11-06 09:03;data e hora;16,6
+pncp;20261122-223518;1;instrumentos-cobranca;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-22 22:35:18;0;0;0;;;
+pncp;20261122-223518;1;instrumentos-cobranca;dataAtualizacao;última atualização do registro;2026-11-22 22:35:18;300;0;0;2026-10-09 09:52;data e hora;44,5
+pncp;20261124-221959;2;atas;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;1500;0;0;2026-11-24;data;0
+pncp;20261124-221959;2;atas;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;1500;0;0;2026-11-24;data;0
+pncp;20261124-221959;2;atas-atualizacao;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;1000;0;0;2026-11-06;data;18
+pncp;20261124-221959;2;atas-atualizacao;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;1000;0;0;2026-11-06;data;18
+pncp;20261124-221959;2;compra-atas;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;59;0;0;2026-11-05 11:51;data e hora;19,4
+pncp;20261124-221959;2;compra-atas;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;59;0;0;2026-11-05 11:51;data e hora;19,4
+pncp;20261124-221959;2;compra-contratos;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;24;0;0;2026-11-23 16:57;data e hora;1,2
+pncp;20261124-221959;2;compra-contratos;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;24;0;0;2026-11-23 16:57;data e hora;1,2
+pncp;20261124-221959;2;compra-item-resultados;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;0;0;0;;;
+pncp;20261124-221959;2;compra-item-resultados;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;117;0;0;2026-11-19 17:09;data e hora;5,2
+pncp;20261124-221959;2;compra-itens;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;0;0;0;;;
+pncp;20261124-221959;2;compra-itens;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;898;0;0;2026-11-19 17:09;data e hora;5,2
+pncp;20261124-221959;2;contratacao-chave;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;85;0;0;2026-11-19 17:09;data e hora;5,2
+pncp;20261124-221959;2;contratacao-chave;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;85;0;0;2026-10-26 10:34;data e hora;29,5
+pncp;20261124-221959;2;contratacoes-atualizacao;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;300;0;0;2026-11-04 04:29;data e hora;20,7
+pncp;20261124-221959;2;contratacoes-atualizacao;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;300;0;0;2026-11-04 04:00;data e hora;20,8
+pncp;20261124-221959;2;contratacoes-proposta;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;250;0;0;2026-11-24 00:00;data e hora;0,9
+pncp;20261124-221959;2;contratacoes-proposta;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;250;0;0;2026-11-24 00:00;data e hora;0,9
+pncp;20261124-221959;2;contratacoes-publicacao;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;2273;0;0;2026-11-24 09:55;data e hora;0,5
+pncp;20261124-221959;2;contratacoes-publicacao;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;2273;0;0;2026-11-23 18:10;data e hora;1,2
+pncp;20261124-221959;2;contrato-chave;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;20;0;0;2026-10-06 07:12;data e hora;49,6
+pncp;20261124-221959;2;contrato-chave;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;20;0;0;2026-10-06 07:12;data e hora;49,6
+pncp;20261124-221959;2;contratos;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;2500;0;0;2026-11-23 11:40;data e hora;1,4
+pncp;20261124-221959;2;contratos;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;2500;0;0;2026-11-23 11:40;data e hora;1,4
+pncp;20261124-221959;2;contratos-atualizacao;dataAtualizacaoGlobal;última atualização do registro ou de seus filhos;2026-11-24 22:19:59;1000;0;0;2026-11-06 09:03;data e hora;18,6
+pncp;20261124-221959;2;contratos-atualizacao;dataAtualizacao;última atualização do registro;2026-11-24 22:19:59;1000;0;0;2026-11-06 09:03;data e hora;18,6
+portal-transparencia;20261122-222619;1;ceis;dataReferencia;data de referência da carga do cadastro;2026-11-22 22:26:19;342;0;0;2026-11-19;data;3
+portal-transparencia;20261122-222619;1;ceis-cnpj;dataReferencia;data de referência da carga do cadastro;2026-11-22 22:26:19;26;0;0;2026-11-19;data;3
+portal-transparencia;20261122-222619;1;ceis-id;dataReferencia;data de referência da carga do cadastro;2026-11-22 22:26:19;10;0;0;2026-11-19;data;3
+portal-transparencia;20261122-222619;1;cepim;dataReferencia;data de referência da carga do cadastro;2026-11-22 22:26:19;116;0;0;2026-11-18;data;4
+portal-transparencia;20261122-222619;1;cepim-cnpj;dataReferencia;data de referência da carga do cadastro;2026-11-22 22:26:19;10;0;0;2026-11-18;data;4
+portal-transparencia;20261122-222619;1;cepim-id;dataReferencia;data de referência da carga do cadastro;2026-11-22 22:26:19;10;0;0;2026-11-18;data;4
+portal-transparencia;20261122-222619;1;cnep;dataReferencia;data de referência da carga do cadastro;2026-11-22 22:26:19;300;0;0;2026-11-19;data;3
+portal-transparencia;20261122-222619;1;cnep-cnpj;dataReferencia;data de referência da carga do cadastro;2026-11-22 22:26:19;14;0;0;2026-11-19;data;3
+portal-transparencia;20261122-222619;1;cnep-id;dataReferencia;data de referência da carga do cadastro;2026-11-22 22:26:19;10;0;0;2026-11-19;data;3
+portal-transparencia;20261124-221033;2;ceis;dataReferencia;data de referência da carga do cadastro;2026-11-24 22:10:33;343;0;0;2026-11-24;data;0
+portal-transparencia;20261124-221033;2;ceis-cnpj;dataReferencia;data de referência da carga do cadastro;2026-11-24 22:10:33;43;0;0;2026-11-24;data;0
+portal-transparencia;20261124-221033;2;ceis-id;dataReferencia;data de referência da carga do cadastro;2026-11-24 22:10:33;10;0;0;2026-11-24;data;0
+portal-transparencia;20261124-221033;2;cepim;dataReferencia;data de referência da carga do cadastro;2026-11-24 22:10:33;116;0;0;2026-11-23;data;1
+portal-transparencia;20261124-221033;2;cepim-cnpj;dataReferencia;data de referência da carga do cadastro;2026-11-24 22:10:33;10;0;0;2026-11-23;data;1
+portal-transparencia;20261124-221033;2;cepim-id;dataReferencia;data de referência da carga do cadastro;2026-11-24 22:10:33;10;0;0;2026-11-23;data;1
+portal-transparencia;20261124-221033;2;cnep;dataReferencia;data de referência da carga do cadastro;2026-11-24 22:10:33;300;0;0;2026-11-24;data;0
+portal-transparencia;20261124-221033;2;cnep-cnpj;dataReferencia;data de referência da carga do cadastro;2026-11-24 22:10:33;17;0;0;2026-11-24;data;0
+portal-transparencia;20261124-221033;2;cnep-id;dataReferencia;data de referência da carga do cadastro;2026-11-24 22:10:33;10;0;0;2026-11-24;data;0
+transparencia-sc;20261123-215022;1;api-processo-carga;status.DESPESA.dataexecucao;execução da última carga da despesa;2026-11-23 21:50:22;1;0;0;2026-11-16 02:50;data e hora;7,8
+transparencia-sc;20261124-220843;2;api-processo-carga;status.DESPESA.dataexecucao;execução da última carga da despesa;2026-11-24 22:08:43;1;0;0;2026-11-16 02:50;data e hora;8,8
