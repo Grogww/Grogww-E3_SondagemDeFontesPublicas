@@ -39,8 +39,9 @@ Notas de análise para o relatório. Os números vêm da seção "Comparação e
 - **Leitura:** interface estável; a atualização dos dados é que está parada.
 
 ### CNDT
-- Duas páginas, ~200–400 ms nas duas, sem erro.
+- Duas páginas, ~200–400 ms nas duas, sem erro: `https://cndt-certidao.tst.jus.br/` (página inicial, 1,7 KB, só os botões "Emitir" e "Validar Certidão") e `https://www.tst.jus.br/o-que-e-cndt` (página institucional).
 - **Leitura:** estável, mas é só a página da certidão (sem API de consulta em lote).
+- **Ressalva:** a sondagem do CNDT não coleta dado nenhum, só o HTML dessas duas páginas. O formulário de emissão não foi acionado: não tem endereço documentado e a ficha 7 diz que a consulta é web, sem API. A fonte foi mantida para registrar com evidência que ela não tem acesso automatizável, e isso já é um resultado. Por isso a latência e a estabilidade do CNDT indicam só que as páginas estão no ar e não são comparáveis às das fontes com API ou download.
 
 ### CNPJ
 - Não comparável: a execução 1 não baixou a amostra (download pelo WebDAV só entrou na execução 2).
